@@ -76,8 +76,8 @@ void Drivetrain::drive_for(double distance, double timeout, double speed_limit, 
         right_speed *= (_max_voltage / 100.0);
         _left_dt.spin(vex::forward, left_speed, vex::voltageUnits::volt);
         _right_dt.spin(vex::forward, right_speed, vex::voltageUnits::volt);
-        if (std::abs(dist - current_pos) < 25
-        && std::abs(heading_error) < 1.0) {
+        if (fabs(static_cast<double>(dist - current_pos)) < 25
+        && fabs(static_cast<double>(heading_error)) < 1.0) {
             settle++;
         } else {
             settle = 0;
@@ -113,7 +113,7 @@ void Drivetrain::drive(double distance, double timeout, double speed_limit, doub
         _left_dt.spin(vex::forward, left_speed, vex::voltageUnits::volt);
         _right_dt.spin(vex::forward, right_speed, vex::voltageUnits::volt);
  
-        if (std::abs(position_error) < (distance / 10.0)) break;
+        if (fabs(static_cast<double>(position_error)) < (distance / 10.0)) break;
         if (direction == 1) {
             if (current_pos > dist) break;
         } else {
@@ -141,7 +141,7 @@ void Drivetrain::turn_to_heading(double heading, double timeout, double speed_li
         right_speed = -output * 0.4;
         _left_dt.spin(vex::forward, left_speed, vex::voltageUnits::volt);
         _right_dt.spin(vex::forward, right_speed, vex::voltageUnits::volt);
-        if (std::abs(heading_error) < 1.0) {
+        if (fabs(static_cast<double>(heading_error)) < 1.0) {
             settle_count++;
         } else {
             settle_count = 0;
